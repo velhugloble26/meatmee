@@ -63,7 +63,7 @@ export default function Home() {
   const orderMessage = ["Hello MeatMe, I want to place an order.", "", ...lines.map((line, i) => { const p = productById.get(line.productId)!; return `${i + 1}. ${p.name} – ${p.weight} × ${line.quantity} – ${formatPrice(p.price)} each = ${formatPrice(p.price * line.quantity)}`; }), "", `Total: ${formatPrice(totals.subtotal)}`, "", "Please confirm my order."].join("\n");
 
   return <div className="min-h-screen overflow-x-hidden bg-background pb-20 md:pb-0">
-    <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-40 border-b bg-background/95 backdrop-blur">
       <div className="mx-auto w-[95%] flex h-18 max-w-none items-center justify-between gap-4">
         <a href="#home" className="brand-lockup min-w-0"><Image src="/logo-mark.png" alt="MEATME logo" width={44} height={44} priority className="brand-mark" /><span className="min-w-0"><span className="block font-display text-2xl font-bold tracking-[.16em] text-gold">MEATME</span><span className="hidden text-[11px] uppercase tracking-[.16em] text-muted-foreground sm:block">Exceptional Meats, Delivered Fresh.</span></span></a>
         <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">{nav.map(([l, id]) => <a key={id} href={`#${id}`} className="text-sm text-muted-foreground transition hover:text-gold">{l}</a>)}</nav>
@@ -76,8 +76,8 @@ export default function Home() {
       {mobileNav && <nav className="border-t px-4 py-3 lg:hidden">{nav.map(([l, id]) => <a key={id} onClick={() => setMobileNav(false)} href={`#${id}`} className="block py-3 text-foreground">{l}</a>)}</nav>}
     </header>
 
-    <main>
-      <section id="home" className="hero-photo relative flex min-h-[650px] items-center border-b">
+    <main className="pt-18">
+      <section id="home" className="hero-photo relative flex min-h-[650px] items-center overflow-hidden border-b">
         <AnimatePresence initial={false}>
           <motion.img
             key={heroImage}
@@ -91,15 +91,52 @@ export default function Home() {
             transition={{ duration: reduceMotion ? 0 : 0.8, ease: [0.22, 1, 0.36, 1] }}
           />
         </AnimatePresence>
+
         <div aria-hidden="true" className="hero-image-shade absolute inset-0 z-0" />
-        <div className="relative z-10 mx-auto w-[95%] max-w-none py-20"><div className="max-w-2xl animate-in fade-in slide-in-from-bottom-4 duration-700">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-background/50 px-4 py-2 text-xs font-bold uppercase tracking-[.18em] text-gold"><Sparkles className="size-4" />Exceptional Meats, Delivered Fresh</p>
-          <h1 className="font-display text-5xl font-bold leading-[.95] tracking-tight sm:text-7xl">YOUR SOURCE FOR <span className="text-gold">FRESH CUTS</span></h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-muted-foreground">Premium Quality Meat, Hygienically Processed & Delivered Fresh to Your Doorstep.</p>
-          <div className="mt-7 grid max-w-xl grid-cols-2 gap-3 text-sm">{["Premium Quality", "Hygienic & Fresh", "Home Delivery Available", "Trusted Value"].map((x) => <span key={x} className="flex items-center gap-2"><BadgeCheck className="size-4 text-gold" />{x}</span>)}</div>
-          <div className="mt-7 border-l-2 border-burgundy pl-4 text-sm font-bold tracking-wider text-gold">FREE HOME DELIVERY · WITHIN 3KM RADIUS · SERVING NOIDA SECTOR 150</div>
-          <div className="mt-8 flex flex-wrap gap-3"><a href="#menu" className="action-cart inline-flex min-h-11 items-center gap-2 rounded-md px-5 font-bold">Explore Our Menu</a><CallNowButton /><WhatsAppButton label="Order on WhatsApp" message="Hello MeatMe, I want to place an order." /></div>
-        </div></div>
+
+        <div className="relative z-10 mx-auto w-[95%] max-w-none py-20">
+          {/* Width increased from max-w-2xl to max-w-4xl */}
+          <div className="max-w-4xl animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/50 bg-background/50 px-4 py-2 text-xs font-bold uppercase tracking-[.18em] text-gold">
+              <Sparkles className="size-4" />
+              Exceptional Meats, Delivered Fresh
+            </p>
+
+            <h1 className="font-display text-5xl font-bold leading-[.95] tracking-tight sm:text-7xl lg:text-[5rem]">
+              YOUR SOURCE FOR <span className="text-gold">FRESH CUTS</span>
+            </h1>
+
+            {/* Width increased from max-w-xl to max-w-2xl */}
+            <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">
+              Premium Quality Meat, Hygienically Processed &amp; Delivered Fresh to Your Doorstep.
+            </p>
+
+            {/* Width increased from max-w-xl to max-w-2xl */}
+            <div className="mt-7 grid max-w-2xl grid-cols-2 gap-3.5 text-sm sm:text-base">
+              {["Premium Quality", "Hygienic & Fresh", "Home Delivery Available", "Trusted Value"].map((x) => (
+                <span key={x} className="flex items-center gap-2">
+                  <BadgeCheck className="size-4 shrink-0 text-gold" />
+                  {x}
+                </span>
+              ))}
+            </div>
+
+            <div className="mt-7 border-l-2 border-burgundy pl-4 text-sm font-bold tracking-wider text-gold">
+              FREE HOME DELIVERY &middot; WITHIN 3KM RADIUS &middot; SERVING NOIDA SECTOR 150
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#menu"
+                className="action-cart inline-flex min-h-11 items-center gap-2 rounded-md px-5 font-bold"
+              >
+                Explore Our Menu
+              </a>
+              <CallNowButton />
+              <WhatsAppButton label="Order on WhatsApp" message="Hello MeatMe, I want to place an order." />
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="menu" className="mx-auto w-[95%] max-w-none scroll-mt-20 py-20">
@@ -128,7 +165,7 @@ export default function Home() {
       </div></section>
     </main>
 
-    <footer className="logo-bg logo-bg-side border-t bg-card/50 py-12"><div className="mx-auto w-[95%] grid max-w-none gap-8 md:grid-cols-4"><div><Image src="/logo.png" alt="MEATME – Exceptional Meats, Delivered Fresh" width={120} height={120} className="mb-3 rounded-md" /><p className="font-display text-2xl font-bold tracking-[.16em] text-gold">MEATME</p><p className="mt-2 text-sm text-muted-foreground">Exceptional Meats, Delivered Fresh.</p></div><FooterLinks title="Quick links" items={nav.map(([l, id]) => [l, `#${id}`])} /><FooterLinks title="Menu" items={[...PRODUCT_CATEGORIES.slice(1).map((c): [string, string] => [c, `/menu/${c.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-")}`]), ["Delivery areas", "/delivery"], ["Meat guides", "/guides"], ["FAQ", "/faq"]]} /><div className="space-y-2 text-sm text-muted-foreground"><p className="font-bold text-foreground">Contact</p><p>{PHONE} · {SECOND_PHONE}</p><p>Noida Sector 150</p><p>Free delivery within 3KM radius</p><div className="flex gap-2 pt-2"><CallNowButton className="px-3" /><WhatsAppButton label="WhatsApp Order" className="px-3" /></div></div></div><p className="mx-auto w-[95%] mt-10 max-w-none border-t pt-6 text-sm text-muted-foreground">© {new Date().getFullYear()} MEATME. All rights reserved.</p></footer>
+    <footer className="logo-bg logo-bg-side border-t bg-card/50 py-12"><div className="mx-auto w-[95%] grid max-w-none grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-2"><div><Image src="/logo.png" alt="MEATME – Exceptional Meats, Delivered Fresh" width={120} height={120} className="mb-3 rounded-md" /><p className="font-display text-2xl font-bold tracking-[.16em] text-gold">MEATME</p><p className="mt-2 text-sm text-muted-foreground">Exceptional Meats, Delivered Fresh.</p></div><FooterLinks title="Quick links" items={nav.map(([l, id]) => [l, `#${id}`])} /><FooterLinks title="Menu" items={[...PRODUCT_CATEGORIES.slice(1).map((c): [string, string] => [c, `/menu/${c.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-")}`]), ["Delivery areas", "/delivery"], ["Meat guides", "/guides"], ["FAQ", "/faq"]]} /><div className="space-y-2 text-sm text-muted-foreground"><p className="font-bold text-foreground">Contact</p><p>{PHONE} · {SECOND_PHONE}</p><p>Noida Sector 150</p><p>Free delivery within 3KM radius</p><div className="flex flex-col gap-2 pt-2 sm:flex-row"><CallNowButton className="px-3" /><WhatsAppButton label="WhatsApp Order" className="px-3" /></div></div></div><p className="mx-auto w-[95%] mt-10 max-w-none border-t pt-6 text-sm text-muted-foreground">© {new Date().getFullYear()} MEATME. All rights reserved.</p></footer>
 
     <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t bg-background/95 p-2 backdrop-blur md:hidden"><CallNowButton /><WhatsAppButton /></div>
     <CartDrawer open={cartOpen} setOpen={setCartOpen} lines={lines} setLines={setLines} totals={totals} message={orderMessage} loaded={loaded} />
